@@ -1,0 +1,45 @@
+data:
+  symbols:
+    - AAPL
+    - GOOGL
+    - AMZN
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  frequency: "1d"
+  cache_dir: "data/raw"
+  max_retries: 5
+  retry_backoff: 2.0
+  use_stooq_fallback: true
+
+split:
+  train_end: "2022-12-31"
+  val_end: "2023-12-31"
+
+backtest:
+  initial_capital: 100000.0
+  commission: 0.001
+  slippage: 0.0005
+  risk_free_rate: 0.02
+
+logging:
+  level: "INFO"
+  file: "outputs/logs/backtest.log"
+
+output:
+  processed_dir: "data/processed"
+  metadata_dir: "data/metadata"
+  results_dir: "outputs/results"
+  plots_dir: "outputs/plots"
+
+strategies:
+  moving_average_crossover:
+    short_window: 20
+    long_window: 50
+  mean_reversion:
+    rsi_period: 14
+    oversold_threshold: 30
+    overbought_threshold: 70
+  momentum:
+    roc_period: 20
+    entry_threshold: 0.05
+    exit_threshold: 0.0
